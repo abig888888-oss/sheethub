@@ -34,7 +34,8 @@ API = "https://api.github.com"
 # curl instead of urllib.  These wrappers keep the API calls readable.
 def api(method, path, data=None):
     args = [
-        "curl", "-s", "-X", method,
+        "curl", "-s", "--max-time", "45", "--retry", "2", "--retry-delay", "2",
+        "-X", method,
         "-H", "Accept: application/vnd.github+json",
         "-H", "X-GitHub-Api-Version: 2022-11-28",
         "-H", f"Authorization: Bearer {TOKEN}",
@@ -42,11 +43,38 @@ def api(method, path, data=None):
     if data is not None:
         args += ["-H", "Content-Type: application/json", "-d", json.dumps(data)]
     args.append(f"{API}{path}")
-    out = subprocess.run(args, capture_output=True, text=True, timeout=60)
-    try:
-        return json.loads(out.stdout or "{}")
-    except json.JSONDecodeError:
-        return {"message": out.stdout[:200] or out.stderr[:200]}
+
+    # The network to GitHub drops connections intermittently.  Retry a
+    # few times before giving up, otherwise a single blip aborts a push
+    # that has already uploaded most of its blobs.
+    last = ""
+    for attempt in range(4):
+        try:
+            out = subprocess.run(args, capture_output=True, text=True, timeout=90)
+        except subprocess.TimeoutExpired:
+            last = "timeout"
+            continue
+
+        body = out.stdout or ""
+        if not body.strip():
+            last = out.stderr[:200] or "empty response"
+            continue
+        try:
+            resp = json.loads(body)
+        except json.JSONDecodeError:
+            last = body[:200]
+            continue
+
+        # A 5xx or a rate-limit response is worth another attempt; a 4xx
+        # means the request itself is wrong, so return it as is.
+        if isinstance(resp, dict) and resp.get("message") in (
+            "Internal Server Error", "Bad gateway", "Service Unavailable"
+        ):
+            last = resp["message"]
+            continue
+        return resp
+
+    return {"message": last or "request failed"}
 
 
 def git(*args):
@@ -61,34 +89,51 @@ def main():
 
     print(f"Pushing {len(pending)} commit(s) to {REPO}:{BRANCH}\n")
 
+    # Blobs already on the remote do not need uploading again.  GitHub
+    # keeps every blob it has ever seen, so anything reachable from the
+    # remote branch is safe to reference by sha without a POST.
+    known = set()
+    for ref in git("rev-list", f"origin/{BRANCH}").split():
+        tree_sha = git("rev-parse", f"{ref}^{{tree}}")
+        for line in git("ls-tree", "-r", tree_sha).splitlines():
+            meta, _ = line.split("\t", 1)
+            mode, otype, blob_sha = meta.split()
+            if otype == "blob":
+                known.add(blob_sha)
+
+    print(f"  {len(known)} blob(s) already on the remote")
+
     for sha in pending:
         # 1. Upload every blob the tree references.
         tree_sha = git("rev-parse", f"{sha}^{{tree}}")
         entries = []
         listed = git("ls-tree", "-r", tree_sha).splitlines()
+        uploaded = 0
         for line in listed:
             meta, path = line.split("\t", 1)
             mode, otype, blob_sha = meta.split()
             if otype != "blob":
                 continue
-            # Upload the blob content.
-            content = subprocess.run(
-                ["git", "cat-file", "blob", blob_sha],
-                capture_output=True,
-            ).stdout
-            import base64
-            resp = api("POST", f"/repos/{REPO}/git/blobs", {
-                "content": base64.b64encode(content).decode(),
-                "encoding": "base64",
-            })
-            if resp.get("sha") and resp["sha"] != blob_sha:
-                blob_sha = resp["sha"]
+            if blob_sha not in known:
+                content = subprocess.run(
+                    ["git", "cat-file", "blob", blob_sha],
+                    capture_output=True,
+                ).stdout
+                import base64
+                resp = api("POST", f"/repos/{REPO}/git/blobs", {
+                    "content": base64.b64encode(content).decode(),
+                    "encoding": "base64",
+                })
+                if resp.get("sha"):
+                    blob_sha = resp["sha"]
+                uploaded += 1
             entries.append({
                 "path": path,
                 "mode": mode,
                 "type": "blob",
                 "sha": blob_sha,
             })
+        print(f"  {sha[:8]}: {len(entries)} entries, {uploaded} blob(s) uploaded")
 
         # 2. Create the tree.
         tree = api("POST", f"/repos/{REPO}/git/trees", {"tree": entries})

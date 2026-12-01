@@ -14,6 +14,10 @@ frontend/.env.production
 *.pem
 *.key
 
+# IndexNow 密钥 —— 公开文件，但不应进版本库
+# 线上副本在 /var/www/html/<key>.txt，由 nginx 直接返回
+docs/SEO-GSC/indexnow_key.txt
+
 # Google site verification 文件（每个域名一个，不需要进仓库）
 # googlef8559bb8394ebd67.html 已保留，如需移除可自行删除
 
@@ -98,3 +102,7 @@ docs/推广/
 docs/市场与战略/
 scripts/Deploy.ps1
 scripts/deploy_prod.sh
+
+# ===== SEO 参考合集（公众号文章，7MB+，仅本地查阅，不进版本库）=====
+droidHZ/
+哥飞/
