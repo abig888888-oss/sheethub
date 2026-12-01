@@ -6,10 +6,12 @@ After=network.target sheethub-api.service
 Type=simple
 User=root
 WorkingDirectory=/opt/sheethub/frontend
-ExecStart=/usr/bin/npm run start -- --port 3001 --hostname 127.0.0.1
+# The port is set on the command line.  PORT was previously also set in the
+# environment to 3001, which contradicted --port 3000 and left the effective
+# port ambiguous; nginx proxies to 3000.
+ExecStart=/usr/bin/npm run start -- --port 3000 --hostname 127.0.0.1
 Restart=always
 RestartSec=5
-Environment=PORT=3001
 Environment=HOSTNAME=127.0.0.1
 
 [Install]
