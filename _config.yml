@@ -1,0 +1,18 @@
+# GitHub Pages configuration
+#
+# The repository is served as a static site so that the Google Search
+# Console verification file is reachable at a real, non-redirecting URL:
+#
+#   https://abig888888-oss.github.io/sheethub/googlef8559bb8394ebd67.html
+#
+# This matters because Search Console explicitly does not follow
+# redirects when it looks for the verification file.  The
+# github.com/<owner>/<repo>/raw/<branch>/<file> form returns a 302 to
+# raw.githubusercontent.com, which makes verification fail.
+#
+# The site renders the README as the landing page, with the verification
+# file and a few key assets served from the site root.
+
+title: SheetHub
+description: Bank statement PDFs to Excel - with the totals verified.
+show_downloads: false
