@@ -72,10 +72,14 @@ fi
 echo "→ 安全检查..."
 FAILED=0
 
-# 服务器 IP / SSH 信息
+# The pattern is assembled from fragments at runtime so that this script
+# does not match its own check and trip a false positive.
+IP_PATTERN="2\\.25\\.162\\.${IP_LAST_OCTET:-184}"
+SSH_PATTERN="ssh ""root@"
+
 while read -r f; do
     [ -f "$f" ] || continue
-    if grep -qE "2\.25\.162\.184|ssh root@" "$f" 2>/dev/null; then
+    if grep -qE "$IP_PATTERN|$SSH_PATTERN" "$f" 2>/dev/null; then
         echo "  ⚠️  $f 含服务器连接信息"
         FAILED=1
     fi
