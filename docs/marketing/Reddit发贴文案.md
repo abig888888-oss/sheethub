@@ -24,23 +24,109 @@
 
 ---
 
-## 优先级排序
+## 社区规则实况（2026-12-02 核实）
 
-| 社区 | 成员 | 匹配度 | 发帖时间建议 |
+> ⚠️ **下面这张表是核实过的，不要按旧版本发。**
+> 原文档把 r/Accounting、r/productivity、r/banking、r/personalfinance 都列为可发，
+> **实际规则不允许**。按旧表发 = 帖子秒删 + 账号被标记。
+
+| 社区 | 自我推广政策 | 判定 | 备注 |
 |---|---|---|---|
-| r/PDF | 1.2M | ⭐⭐⭐⭐⭐ | 工作日上午 |
-| r/Excel | 1.3M | ⭐⭐⭐⭐⭐ | 工作日上午 |
-| r/Accounting | 300K | ⭐⭐⭐⭐⭐ | 周中 |
-| r/productivity | 1.5M | ⭐⭐⭐⭐ | 工作日 |
-| r/banking | 100K | ⭐⭐⭐⭐ | - |
-| r/personalfinance | 3.8M | ⭐⭐⭐ | - |
-| r/dataisbeautiful | - | ⭐⭐ | 不建议，视觉化要求高 |
-| r/selfhosted | - | ❌ | 不建议，我们用云服务 |
-| r/chrome | - | ❌ | 不建议，插件版还没上架 |
+| **r/Excel** | 允许 ≤10% 配额；**仅文字帖可带链接** | ✅ **唯一可直接发** | 发帖前先看当日配额 |
+| **r/PDF** | freemium 产品**必须先 ModMail 获批** | ⚠️ **需前置审批** | 见下方 ModMail 模板 |
+| r/Accounting | 完全禁止发网站 | ❌ | 只可回答问题 |
+| r/productivity | 任何形式自我推广都禁止 | ❌ | 只可回答问题 |
+| r/banking | 禁个人网站链接 | ❌ | 只可回答问题 |
+| r/personalfinance | 未盈利也禁 | ❌ | 只可回答问题 |
+| r/dataisbeautiful | 视觉化要求高 | ❌ | 我们没有可视化 |
+| r/selfhosted | 强调自托管 | ❌ | 我们用云服务 |
+| r/chrome | 插件还没上架 | ❌ | 上了再考虑 |
+
+**结论：**
+1. **r/Excel** —— 直接发（先养号）
+2. **r/PDF** —— 先提 ModMail，等批准再发
+3. 其余社区 —— **只回答问题，不发链接**（这反而是最可信的养号方式）
 
 ---
 
-## 1. r/PDF — 主帖
+## r/PDF ModMail 请求模板
+
+> r/PDF 允许 freemium 产品发帖，但**必须先通过 ModMail 申请**。
+> 直接发帖 = 30 秒内被移除。
+> **现在提申请**，审批期可能几天，正好等 Chrome 商店审核。
+
+**收件人**：`reddit.com/r/PDF` 的 modmail
+（ModMail 入口：<https://www.reddit.com/r/PDF/about/message>）
+
+**主题**：`[modmail] Free tool for converting bank statement PDFs to Excel with balance verification`
+
+**正文**：
+```
+Hi r/PDF mods,
+
+I'd like permission to post a tool I built that converts bank statement PDFs
+to Excel (or CSV).
+
+Why I'm asking first: the tool is freemium — free tier with no card required,
+paid tier for higher page limits — and I understand r/PDF requires modmail
+approval for that.
+
+What the tool does:
+- Finds transaction tables in a PDF automatically (no manual column mapping)
+- Extracts date, description, amount, and direction
+- Reconciles the extracted transactions against the statement's own opening and
+  closing balance, and reports one of three statuses: verified / mismatch /
+  unavailable
+- Exports formatted .xlsx or .csv
+
+The balance check is the differentiator. Most converters extract and hope —
+a dropped row looks exactly like a correct spreadsheet. This one tells you
+whether the numbers reconcile, and if they don't, shows the difference.
+
+I read the rules that self-promotion should be limited to specific types of
+content, and that the post should be genuinely useful rather than an ad. I
+believe this fits: the post explains a real problem (how to know whether a
+PDF-to-Excel conversion lost anything) and the tool is free to use.
+
+Privacy note, since this sub deals with sensitive documents: PDFs are uploaded
+for processing and the original file is deleted from the server as soon as the
+tables are detected. Privacy policy: https://pdfsheetly.vip/privacy
+
+Happy to adjust the post, remove the link if you'd prefer, or post a
+comment-only version instead. Let me know what works for the sub.
+
+Thanks for your time.
+```
+
+**注意事项**：
+- 主动说明"我知道规则要求 ModMail 审批" —— 这本身是加分的
+- 主动提出"可以不发链接 / 可以改成只评论" —— 大幅提高批准概率
+- 附隐私政策链接 —— r/PDF 对隐私敏感
+- 拿到批准后再发主帖，**并且在帖子顶部说明"已获 mod 批准"**（可选，但更安全）
+
+---
+
+## 优先级排序（按核实后的规则修正）
+
+| 社区 | 成员 | 匹配度 | 发帖时间建议 |
+|---|---|---|---|
+| **r/Excel** | 1.3M | ⭐⭐⭐⭐⭐ | 工作日上午，**先养号 2-3 天** |
+| **r/PDF** | 1.2M | ⭐⭐⭐⭐⭐ | **ModMail 批准后**，工作日上午 |
+| r/Accounting | 300K | ⭐⭐⭐⭐⭐ | ⛔ 禁发链接，**只回答问题** |
+| r/productivity | 1.5M | ⭐⭐⭐⭐ | ⛔ 禁发链接，**只回答问题** |
+| r/banking | 100K | ⭐⭐⭐⭐ | ⛔ 禁发链接，**只回答问题** |
+| r/personalfinance | 3.8M | ⭐⭐⭐ | ⛔ 禁发链接，**只回答问题** |
+| r/dataisbeautiful | - | ⭐⭐ | ❌ 不建议 |
+| r/selfhosted | - | ❌ | ❌ 不建议，我们用云服务 |
+| r/chrome | - | ❌ | 插件上架后再考虑 |
+
+---
+
+## 1. r/PDF — 主帖 ⚠️ **需 ModMail 批准后才能发**
+
+> **不要直接发。** r/PDF 允许 freemium 产品，但要求先走 ModMail 审批。
+> 直接发 = 30 秒内被移除。
+> **ModMail 申请模板见上方。** 现在就提申请，等审批期间正好让 Chrome 商店过审。
 
 **标题**
 ```
@@ -80,7 +166,11 @@ PDF layouts out there.
 
 ---
 
-## 2. r/Excel — 主帖
+## 2. r/Excel — 主帖 ✅ **可发**
+
+> **这是唯一现在就能发的社区。** 先养号 2-3 天（正常评论、回答问题、不带链接），
+> 账号有正常活动记录后再发，否则大概率 shadowban。
+> 注意 r/Excel 的 10% 配额 —— 发之前看当日配额还剩多少。
 
 **标题**
 ```
@@ -124,7 +214,13 @@ Feedback welcome, especially on bank layouts that break it.
 
 ---
 
-## 3. r/Accounting — 主帖（最精准）
+## 3. r/Accounting — 主帖 ⛔ **规则禁止发链接，仅供回答问题时参考**
+
+> **不要发。** r/Accounting 明确禁止自我推广网站链接。
+> 但这个社区的人懂行 —— **在这里认真回答别人的问题**（不带链接），
+> 是建立账号可信度最好的方式，也是我们最该去的地方。
+> 回答里的专业度会被看到，链接放不放反而次要。
+
 
 **标题**
 ```
@@ -167,7 +263,11 @@ If you do this regularly, I'd be interested in what breaks it.
 
 ---
 
-## 4. r/productivity — 主帖
+## 4. r/productivity — 主帖 ⛔ **规则禁止任何形式自我推广**
+
+> **不要发。** 该社区禁止任何形式的自我推广，连工具分享也不行。
+> 同样只用于回答问题养号。
+
 
 **标题**
 ```
@@ -196,7 +296,10 @@ Free tier covers a few pages, no card needed. Feedback appreciated.
 
 ---
 
-## 5. r/banking — 主帖
+## 5. r/banking — 主帖 ⛔ **规则禁止个人网站链接**
+
+> **不要发。** 只用于回答问题养号。
+
 
 **标题**
 ```
@@ -224,7 +327,11 @@ Bank PDF layouts vary a lot, so if yours doesn't work I'd like to hear about it.
 
 ---
 
-## 6. r/personalfinance — 主帖（谨慎，需更软的推销）
+## 6. r/personalfinance — 主帖 ⛔ **规则禁止（含未盈利产品）**
+
+> **不要发。** 该社区连未盈利的工具都不允许分享。
+> 只用于回答问题养号。
+
 
 **标题**
 ```
@@ -334,16 +441,24 @@ Would love feedback on which statement layouts we handle badly.
 
 ## 追踪表
 
+> 状态图例：🟡 养号中　🟢 已发　🔴 被移除/禁止　⚪ 未开始
+
 | 日期 | 社区 | 帖子链接 | 状态 | 点击 | 注册 |
 |---|---|---|---|---|---|
-| | r/PDF | | | | |
-| | r/Excel | | | | |
-| | r/Accounting | | | | |
-| | r/productivity | | | | |
-| | r/banking | | | | |
-| | r/personalfinance | | | | |
-| | Hacker News | | | | |
-| | Product Hunt | | | | |
-| | GitHub | | | | |
+| | r/Excel | | 🟡 养号 2-3 天后发 | | |
+| | r/PDF | | ⚪ 待 ModMail 批准 | | |
+| | r/Accounting | | 🟡 只回答问题，不发链接 | | |
+| | r/productivity | | 🟡 只回答问题，不发链接 | | |
+| | r/banking | | 🟡 只回答问题，不发链接 | | |
+| | r/personalfinance | | 🟡 只回答问题，不发链接 | | |
+| | Hacker News | | ⚪ 未开始 | | |
+| | Product Hunt | | ⚪ 未开始 | | |
+| | Chrome Web Store | | ⚪ 未开始（DR 99 外链） | | |
+| | Medium | | ⚪ 未开始 | | |
+| | DEV.to | | ⚪ 未开始 | | |
+| | AlternativeTo | | ⚪ 未开始（DR 89） | | |
+| | G2 | | ⚪ 未开始（DR 91） | | |
+| | SlideShare | | ⚪ 未开始（DR 95） | | |
+| | Issuu | | ⚪ 未开始（DR 94） | | |
 
 > 发布后 48 小时回来填数据，并在 3 天后回复所有未回的评论。

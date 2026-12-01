@@ -142,7 +142,17 @@ def main():
             return 1
 
         # 3. Create the commit.
-        parent = git("rev-parse", f"{sha}^")
+        #
+        # The parent has to be whatever the remote branch currently points
+        # at, not the local parent.  The API path creates commits with
+        # their own SHAs, so a local parent that only exists in this
+        # repository is rejected with "Parent SHA does not exist".
+        remote_head = api("GET", f"/repos/{REPO}/commits/{BRANCH}")
+        parent = remote_head.get("sha")
+        if not parent:
+            print(f"  ❌ could not read the remote head: {remote_head.get('message')}")
+            return 1
+
         msg = git("log", "-1", "--format=%B", sha)
         author = git("log", "-1", "--format=%an", sha)
         email = git("log", "-1", "--format=%ae", sha)
