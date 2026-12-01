@@ -1,0 +1,100 @@
+# SheetHub — 密钥与构建产物（绝对不要提交）
+
+# ===== 密钥 =====
+.env
+.env.local
+.env.production
+.env.development.local
+.env.test.local
+backend/.env
+backend/.env.server
+frontend/.env
+frontend/.env.local
+frontend/.env.production
+*.pem
+*.key
+
+# Google site verification 文件（每个域名一个，不需要进仓库）
+# googlef8559bb8394ebd67.html 已保留，如需移除可自行删除
+
+# ===== 依赖 =====
+node_modules/
+.venv/
+venv/
+.pnp
+.pnp.js
+
+# ===== 构建产物 =====
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ===== 数据库（含真实用户数据）=====
+backend/app.db
+backend/app.db-journal
+backend/*.db
+backend/tok.txt
+backend/test_*.json
+backend/translated_blocks.json
+
+# ===== 日志 =====
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===== 备份与临时 =====
+*.bak
+*.bak.*
+_backup_*/
+_sync_*/
+_vps-backup-*/
+
+# ===== 系统 =====
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+gsc_credentials.json
+
+# ===== 一次性运维脚本（对公众无价值，且含服务器路径信息）=====
+# ops/ 是逐次排查用的一次性脚本，共 50+ 个，编号递增但彼此无逻辑关系。
+# 保留在本地，不要进公开仓库。
+ops/
+
+# ===== 归档的废弃代码 =====
+# _archive/ 里是被 balance_check 取代的旧实现（phase1_endpoints.py、
+# translate.py）和旧部署脚本。留着会让人误以为它们还在用。
+_archive/
+
+# ===== 本地生成的图片 =====
+.mobile-home.png
+
+# ===== 内部运维面板 =====
+# monitor/ 是自用的只读监控面板（含登录页、nginx 配置补丁脚本）。
+# 它面向的是自己的服务器，不是公开项目，放进公开仓库等于把内部接口摊开。
+monitor/
+
+# ===== 含服务器连接信息的内部文档 =====
+# 下面这些文件里有 VPS 的 IP、SSH 路径、部署命令和运维细节。
+# 它们是给自己（或未来的自己）看的，不是给公众看的。
+# 注意 deploy/*.service 里也有服务器路径 —— 那些保留，因为它们说明了
+# 部署结构，是 README 里"How it works"的一部分。
+PROJECT_MEMORY_SHEETHUB.md
+docs/开发/
+docs/Phase1-2/
+docs/推广/
+docs/市场与战略/
+scripts/Deploy.ps1
+scripts/deploy_prod.sh

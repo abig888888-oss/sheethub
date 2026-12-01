@@ -1,0 +1,22 @@
+name: Feature request
+about: Suggest an improvement
+title: ''
+labels: enhancement
+assignees: ''
+
+---
+
+**What are you trying to do?**
+<!-- The job, not the feature. "I need to compare two months" is more useful than
+     "add a diff button". -->
+
+**What's the current behaviour?**
+
+**What would you expect instead?**
+
+**Is this a Chrome extension request, a web app request, or both?**
+
+---
+
+**Anything else?**
+<!-- Which bank / statement type, if relevant. -->

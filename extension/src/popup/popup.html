@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SheetHub</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- ── Header ─────────────────────────────────────────── -->
+    <header class="head">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
+          </svg>
+        </span>
+        <span class="brand-name">SheetHub</span>
+      </div>
+      <div class="head-right">
+        <span id="quota-badge" class="badge badge-quiet" hidden></span>
+        <button id="btn-settings" class="icon-btn" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ── Signed out ─────────────────────────────────────── -->
+    <section id="view-auth" class="view">
+      <p class="view-lead">Sign in to convert bank statement PDFs to Excel.</p>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" placeholder="you@company.com" />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" />
+      </div>
+
+      <p id="auth-error" class="msg msg-error" hidden></p>
+
+      <button id="btn-signin" class="btn btn-primary btn-block">Sign in</button>
+      <button id="btn-register" class="btn btn-ghost btn-block">Create account</button>
+
+      <p class="fineprint">
+        Free plan includes 5 pages. By continuing you agree to the
+        <a href="https://pdfsheetly.vip/terms" target="_blank" rel="noopener">Terms</a>
+        and
+        <a href="https://pdfsheetly.vip/privacy" target="_blank" rel="noopener">Privacy Policy</a>.
+      </p>
+    </section>
+
+    <!-- ── Main flow ──────────────────────────────────────── -->
+    <section id="view-main" class="view" hidden>
+
+      <!-- Step 1: pick file -->
+      <div id="step-1">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose a PDF file">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <path d="M17 8l-5-5-5 5" />
+            <path d="M12 3v12" />
+          </svg>
+          <p class="dz-title">Drop a bank statement PDF</p>
+          <p class="dz-sub">or click to browse</p>
+        </div>
+        <input id="file-input" type="file" accept="application/pdf,.pdf" hidden />
+
+        <div id="file-card" class="file-card" hidden>
+          <div class="file-info">
+            <span class="file-name" id="file-name"></span>
+            <span class="file-meta" id="file-meta"></span>
+          </div>
+          <button id="btn-clear" class="icon-btn" title="Remove" aria-label="Remove file">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: table selection -->
+      <div id="step-2" hidden>
+        <div class="step-head">
+          <h3>Select tables to extract</h3>
+          <span id="table-count" class="muted-sm"></span>
+        </div>
+        <div id="table-list" class="table-list"></div>
+        <div class="row-between">
+          <div class="row-gap">
+            <button id="btn-select-all" class="btn btn-ghost btn-sm">Select all</button>
+            <button id="btn-select-none" class="btn btn-ghost btn-sm">Clear</button>
+          </div>
+          <button id="btn-extract" class="btn btn-primary btn-sm">Extract</button>
+        </div>
+      </div>
+
+      <!-- Step 3: result -->
+      <div id="step-3" hidden>
+        <div id="balance-banner" class="balance-banner" hidden></div>
+        <div class="preview-wrap">
+          <table id="preview-table" class="preview"></table>
+        </div>
+        <div class="download-row">
+          <button id="btn-xlsx" class="btn btn-primary btn-sm">Download Excel</button>
+          <button id="btn-csv" class="btn btn-secondary btn-sm">CSV</button>
+          <button id="btn-open-web" class="btn btn-ghost btn-sm">Open in web app</button>
+        </div>
+      </div>
+
+      <!-- Status / progress -->
+      <div id="status" class="status" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <span id="status-text">Working…</span>
+      </div>
+
+      <p id="main-error" class="msg msg-error" hidden></p>
+
+      <div id="signed-in-as" class="signed-in-as">
+        <span id="account-email"></span>
+        <button id="btn-signout" class="link-btn">Sign out</button>
+      </div>
+    </section>
+
+    <!-- ── Settings sheet ─────────────────────────────────── -->
+    <div id="settings" class="sheet" hidden>
+      <div class="sheet-inner">
+        <div class="step-head">
+          <h3>Settings</h3>
+          <button id="btn-close-settings" class="icon-btn" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="field">
+          <label for="mode-select">Export mode</label>
+          <select id="mode-select">
+            <option value="independent">One Excel file per PDF</option>
+            <option value="merge">Merge all tables into one file</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="api-base">API server</label>
+          <input id="api-base" type="url" placeholder="https://pdfsheetly.vip" />
+          <p class="hint">Only change this if you are self-hosting.</p>
+        </div>
+
+        <button id="btn-save-settings" class="btn btn-primary btn-block">Save</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+[Unit]
+Description=SheetHub Next.js frontend
+After=network.target sheethub-api.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/sheethub/frontend
+ExecStart=/usr/bin/npm run start -- --port 3001 --hostname 127.0.0.1
+Restart=always
+RestartSec=5
+Environment=PORT=3001
+Environment=HOSTNAME=127.0.0.1
+
+[Install]
+WantedBy=multi-user.target

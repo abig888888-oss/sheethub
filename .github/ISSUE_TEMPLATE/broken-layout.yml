@@ -1,0 +1,35 @@
+name: Broken statement layout
+about: A PDF layout the parser gets wrong
+title: "[layout] <bank / statement type> — <what goes wrong>"
+labels: bug, parser
+assignees: ''
+
+---
+
+**Which statement layout failed?**
+<!-- e.g. "Chase checking, month-over-month summary table", "HSBC savings, debit/credit separate columns" -->
+
+**What did you expect?**
+
+**What happened instead?**
+<!-- Especially: did the balance check report verified / mismatch / unavailable? -->
+
+**Was the balance status?**
+<!-- verified / mismatch / unavailable -->
+
+**How many rows did it extract vs. how many are in the PDF?**
+
+**Can you share a redacted sample?**
+<!-- IMPORTANT: remove account numbers, names, addresses, balances, and transaction descriptions.
+     Keep only the table structure — header row, column layout, and a couple of
+     representative rows. A screenshot of the table region is usually enough. -->
+
+**Environment**
+- SheetHub version / commit:
+- PDF page size and page count:
+- Does the statement have a separate debit and credit column, or one amount column with signs?
+
+---
+
+> Redaction matters: we don't want your financial data, and we can't accept
+> unredacted statements in public issues.

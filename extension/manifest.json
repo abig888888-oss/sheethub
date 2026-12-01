@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "SheetHub — Bank Statement to Excel",
+  "version": "0.1.0",
+  "description": "Convert bank statement PDFs to Excel in your browser. Balance-verified output, files never leave your computer.",
+  "minimum_chrome_version": "102",
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "SheetHub — Bank Statement to Excel",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "downloads",
+    "alarms"
+  ],
+
+  "host_permissions": [
+    "https://pdfsheetly.vip/*"
+  ],
+
+  "externally_connectable": {
+    "matches": ["https://pdfsheetly.vip/*"]
+  }
+}
