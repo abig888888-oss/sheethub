@@ -16,6 +16,7 @@ looks fine and isn't.
 
 [![Live site](https://img.shields.io/badge/site-pdfsheetly.vip-2563eb?style=flat-square)](https://pdfsheetly.vip)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Chrome Web Store](https://img.shields.io/badge/chrome-extension-store-4285F4?style=flat-square&logo=googlechrome)](https://chromewebstore.google.com/)
 
 </div>
 
@@ -109,6 +110,32 @@ cd frontend
 npm install
 npm run dev
 ```
+
+---
+
+## Chinese / 中文
+
+**银行对账单 PDF 转 Excel —— 而且会验账。**
+
+大多数 PDF 转 Excel 工具是「提取完就算」。你拿到一个表格，但无法判断它是不是漏了行。
+一个丢行的转换结果，看起来和一个正确的完全一样。
+
+SheetHub 会用对账单自身的期初余额和期末余额做校验：提取出的每一笔收入、每一笔支出，
+加起来必须等于余额差。差多少、差在哪，都会明确告诉你。
+
+**三种校验状态：**
+
+| 状态 | 含义 |
+|---|---|
+| `verified` | 期初 + 收入 − 支出 = 期末，分毫不差 |
+| `mismatch` | 对不上，会显示差额 |
+| `unavailable` | PDF 里没有可用的余额行，无法校验 |
+
+**使用：** https://pdfsheetly.vip
+
+免费额度足够试几页，不需要信用卡。
+
+**网页版** | **定价** | **隐私政策**
 
 ---
 
