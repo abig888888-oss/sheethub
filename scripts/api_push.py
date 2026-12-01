@@ -81,8 +81,32 @@ def git(*args):
     return subprocess.run(["git", *args], capture_output=True, text=True).stdout.strip()
 
 
+def remote_head_sha():
+    """
+    The SHA the remote branch currently points at.
+
+    Read through the API rather than from the local origin/main ref,
+    because the git transport is unreliable on this network and the
+    local ref can be stale — or missing the objects entirely — after a
+    failed fetch.
+    """
+    resp = api("GET", f"/repos/{REPO}/commits/{BRANCH}")
+    return resp.get("sha")
+
+
 def main():
-    pending = git("rev-list", "--reverse", f"origin/{BRANCH}..HEAD").split()
+    head = remote_head_sha()
+    if not head:
+        print("Could not read the remote branch head.")
+        return 1
+
+    # Only the local commits that are not already on the remote.  The
+    # remote head may be an API-created commit that has no local
+    # counterpart, so this cannot rely on the local origin/main ref
+    # alone.
+    pending = git("rev-list", "--reverse", f"{head}..HEAD").split()
+    if not pending and not git("diff", "--quiet", head, "HEAD"):
+        pending = [git("rev-parse", "HEAD").split()[0]]
     if not pending:
         print("Nothing to push.")
         return 0
@@ -92,14 +116,14 @@ def main():
     # Blobs already on the remote do not need uploading again.  GitHub
     # keeps every blob it has ever seen, so anything reachable from the
     # remote branch is safe to reference by sha without a POST.
+    #
+    # The remote tree is read through the API because the remote head
+    # may be a commit this repository does not have objects for.
     known = set()
-    for ref in git("rev-list", f"origin/{BRANCH}").split():
-        tree_sha = git("rev-parse", f"{ref}^{{tree}}")
-        for line in git("ls-tree", "-r", tree_sha).splitlines():
-            meta, _ = line.split("\t", 1)
-            mode, otype, blob_sha = meta.split()
-            if otype == "blob":
-                known.add(blob_sha)
+    remote_tree = api("GET", f"/repos/{REPO}/git/trees/{head}?recursive=1")
+    for entry in remote_tree.get("tree", []):
+        if entry.get("type") == "blob":
+            known.add(entry["sha"])
 
     print(f"  {len(known)} blob(s) already on the remote")
 
